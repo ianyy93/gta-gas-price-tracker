@@ -1,0 +1,10 @@
+.next
+.open-next
+.wrangler
+node_modules
+.DS_Store
+.env
+.env.local
+.env.production
+coverage
+tsconfig.tsbuildinfo

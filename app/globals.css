@@ -1,0 +1,246 @@
+:root {
+  --bg: #f7efe4;
+  --panel: rgba(255, 250, 244, 0.88);
+  --panel-strong: #fffaf3;
+  --ink: #0e2239;
+  --muted: #5a6472;
+  --line: rgba(14, 34, 57, 0.12);
+  --accent: #d84f2a;
+  --accent-deep: #9d2e14;
+  --accent-cool: #143c76;
+  --shadow: 0 24px 70px rgba(41, 30, 20, 0.12);
+  --font-heading: "Avenir Next Condensed", "Franklin Gothic Medium", "Arial Narrow", sans-serif;
+  --font-body: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(216, 79, 42, 0.18), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(20, 60, 118, 0.18), transparent 28%),
+    linear-gradient(180deg, #f9f4ec 0%, #efe2d1 100%);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-body), sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  border-radius: 28px;
+}
+
+.hero {
+  padding: 2rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -5% -30% auto;
+  width: 320px;
+  height: 320px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(216, 79, 42, 0.22), transparent 68%);
+  pointer-events: none;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+
+.hero h1,
+.panel h2 {
+  margin: 0;
+  font-family: var(--font-heading), sans-serif;
+  line-height: 0.95;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  max-width: 10ch;
+}
+
+.hero-text {
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  margin-top: 1rem;
+}
+
+.hero-grid,
+.settings-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.hero-grid {
+  margin-top: 2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.metric-card {
+  padding: 1.25rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
+}
+
+.metric-primary {
+  background: linear-gradient(135deg, rgba(216, 79, 42, 0.12), rgba(255, 255, 255, 0.95));
+}
+
+.metric-label,
+.setting-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.metric-card strong {
+  display: block;
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  margin-bottom: 0.6rem;
+}
+
+.metric-card p,
+.toggle-card p,
+.settings-status {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.chart-panel,
+.settings-panel {
+  margin-top: 1.4rem;
+  padding: 1.6rem;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.panel h2 {
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.range-switcher {
+  display: inline-flex;
+  padding: 0.3rem;
+  background: rgba(20, 60, 118, 0.07);
+  border-radius: 999px;
+}
+
+.range-switcher button {
+  border: 0;
+  padding: 0.6rem 0.95rem;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent-cool);
+  cursor: pointer;
+  transition: 180ms ease;
+}
+
+.range-switcher button.active {
+  background: var(--accent-cool);
+  color: white;
+}
+
+.chart-shell {
+  height: 320px;
+}
+
+.settings-grid {
+  grid-template-columns: 1.5fr 1fr;
+}
+
+.toggle-card,
+.threshold-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.2rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
+}
+
+.toggle-card input {
+  width: 22px;
+  height: 22px;
+}
+
+.threshold-card select {
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: white;
+}
+
+.settings-status {
+  margin-top: 1rem;
+}
+
+@media (max-width: 860px) {
+  .page-shell {
+    width: min(100% - 1rem, 1120px);
+    padding-top: 1rem;
+  }
+
+  .hero,
+  .chart-panel,
+  .settings-panel {
+    padding: 1.2rem;
+  }
+
+  .hero-grid,
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
